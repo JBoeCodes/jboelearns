@@ -1,6 +1,6 @@
-# ATM pin validation script
+# atm bank thing
 
-print('BANK OF BOE')
+print('BANK OF CODÉDEX')
 
 pin = int(input('Enter your PIN: '))
 
