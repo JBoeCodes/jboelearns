@@ -1,3 +1,0 @@
-This is a test commit to verify git setup with HTTPS.
-
-Testing credential manager authentication.
