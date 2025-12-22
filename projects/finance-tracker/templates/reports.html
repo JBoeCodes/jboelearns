@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Financial Reports</h1>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Month-over-Month Comparison</h5>
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th class="text-end">Income</th>
+                    <th class="text-end">Expenses</th>
+                    <th class="text-end">Net</th>
+                    <th class="text-end">Transactions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for month in months_data %}
+                <tr>
+                    <td><strong>{{ month.month_name }}</strong></td>
+                    <td class="text-end text-success">${{ "%.2f"|format(month.total_income) }}</td>
+                    <td class="text-end text-danger">${{ "%.2f"|format(month.total_expenses) }}</td>
+                    <td class="text-end text-primary">${{ "%.2f"|format(month.net) }}</td>
+                    <td class="text-end">{{ month.transaction_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

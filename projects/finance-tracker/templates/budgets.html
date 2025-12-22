@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Budgets - Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Budget Management</h1>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Set New Budget</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('set_budget') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select name="category" class="form-select" required>
+                            {% for cat in categories %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Monthly Amount ($)</label>
+                        <input type="number" name="amount" class="form-control" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Set Budget</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Current Budgets</h5>
+            </div>
+            <div class="card-body">
+                {% if budget_status %}
+                    {% for item in budget_status %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ item.category }}</strong>
+                                <span>${{ "%.2f"|format(item.actual) }} / ${{ "%.2f"|format(item.budget) }}</span>
+                            </div>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar {% if item.over_budget %}bg-danger{% else %}bg-success{% endif %}"
+                                     style="width: {{ [item.percent_used, 100]|min }}%">
+                                    {{ "%.0f"|format(item.percent_used) }}%
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No budgets set yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

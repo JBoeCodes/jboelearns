@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Dashboard <small class="text-muted">{{ current_month }}</small></h1>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-0">Total Income</p>
+                <h3 class="text-success">${{ "%.2f"|format(summary.total_income) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-0">Total Expenses</p>
+                <h3 class="text-danger">${{ "%.2f"|format(summary.total_expenses) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-0">Net</p>
+                <h3 class="text-primary">${{ "%.2f"|format(summary.net) }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Budget Status</h5>
+            </div>
+            <div class="card-body">
+                {% if budget_status %}
+                    {% for item in budget_status %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>{{ item.category }}</span>
+                                <span>${{ "%.2f"|format(item.actual) }} / ${{ "%.2f"|format(item.budget) }}</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar {% if item.over_budget %}bg-danger{% else %}bg-success{% endif %}"
+                                     style="width: {{ [item.percent_used, 100]|min }}%"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No budgets set. <a href="{{ url_for('budgets') }}">Create one?</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for trans in recent_transactions %}
+                        <div class="list-group-item d-flex justify-content-between">
+                            <div>
+                                <strong>{{ trans['description'] }}</strong>
+                                <br><small class="text-muted">{{ trans['date'] }} • {{ trans['category'] }}</small>
+                            </div>
+                            <div class="text-end">
+                                <strong class="{% if trans['amount'] > 0 %}text-success{% else %}text-danger{% endif %}">
+                                    ${{ "%.2f"|format(trans['amount']) }}
+                                </strong>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <a href="{{ url_for('transactions') }}" class="btn btn-sm btn-primary mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+# Personal Finance Tracker Dependencies
+
+# Data manipulation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Web Framework
+Flask>=2.3.0
+
+# PDF Export (optional - will fallback to HTML if not installed)
+reportlab>=4.0.0
+
+# Database (built-in with Python - sqlite3)
+# No additional package needed

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Import Data - Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Import Transactions</h1>
+
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5>Upload CSV File</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Select CSV File</label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required>
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>CSV Format Required:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Date (YYYY-MM-DD)</li>
+                            <li>Description</li>
+                            <li>Amount (negative for expenses, positive for income)</li>
+                        </ul>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-upload"></i> Import Transactions
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
